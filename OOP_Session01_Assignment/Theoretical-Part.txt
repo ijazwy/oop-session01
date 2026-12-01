@@ -1,0 +1,85 @@
+## Theoretical -Question 1
+
+ a) What happens when a DeliveryAddress variable is copied into another variable and the copy is modified?
+     - DeliveryAddress is a struct, it is a Value Type.
+     - Copying a variable creates an independent copy of its data.
+     - Modifying the copied variable does not affect the original variable.
+
+     DeliveryAddress address1 = new DeliveryAddress();
+     address1.City = "Cairo";
+     DeliveryAddress address2 = address1;
+     address2.City = "Alex";
+
+     Console.WriteLine(address1.City);  Cairo
+     Console.WriteLine(address2.City);  Alex
+
+
+ b) What happens when a Customer variable is copied into another variable and one variable modifies the object?
+     - Customer is a class, it is a Reference Type.
+     - Copying a variable copies the reference (memory address), not the actual object.
+     - Both variables point to the same object in memory.
+     - Modifying the object through either variable affects the same object.
+
+     Customer customer1 = new Customer();
+     customer1.Name = "Ahmed";
+     Customer customer2 = customer1;
+     customer2.Name = "Ali";
+
+     Console.WriteLine(customer1.Name);  Ali
+     Console.WriteLine(customer2.Name);  Ali
+
+==============================================================================================================================
+
+## Theoretical -Question 2
+
+ a) Identify at least three problems with this design from an encapsulation perspective.
+     There are several problems:
+     1. Public fields: All fields are public, so any part of the program can access and modify them directly.
+     2. No data validation: We can assign invalid values, such as a negative weight or negative delivery fee.
+     3. No control over data modification: We cannot control how or when the fields are modified.
+     4. Poor maintainability: If we need to change how data is stored or add validation, other parts 
+     of the program may depend directly on the public fields.
+    
+     Shipment shipment = new Shipment();
+     shipment.weight = -10;
+     shipment.DeliveryFee = -100;
+
+ b) How can private fields and public properties improve this design?
+     We can use:
+     - Private fields: Hide internal data from direct access.
+     - Public properties: Provide controlled access to the fields using get and set.
+     - Validation: Prevent invalid values from being assigned.
+
+ public struct Shipment
+ {
+     private string description;
+     private double weight;
+     private decimal deliveryFee;
+
+     public string Description
+     {
+         get { return description; }
+         set { description = value; }
+     }
+
+     public double Weight
+     {
+         get { return weight; }
+         set
+         {
+             if (value > 0)
+                 weight = value;
+         }
+     }
+
+     public decimal DeliveryFee
+     {
+         get { return deliveryFee; }
+         set
+         {
+             if (value >= 0)
+                 deliveryFee = value;
+         }
+     }
+ }
+
